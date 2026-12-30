@@ -1,0 +1,22 @@
+<!-- share-2026 --><!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>비공개 페이지</title>
+<style>*{box-sizing:border-box;margin:0}body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:#fff;color:#16324A;font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}form{width:100%;max-width:320px;display:grid;gap:12px}label{font-weight:600}input,button{font:inherit;height:48px;padding:0 14px;border:1px solid #7C8B99;border-radius:0;width:100%}button{background:#16324A;color:#fff;border-color:#16324A;font-weight:600;cursor:pointer}button:disabled{opacity:.6}input:focus-visible,button:focus-visible{outline:3px solid #7FA9DB;outline-offset:2px}p{min-height:1.5em}</style></head>
+<body><form><label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><button>열기</button><p role="status"></p></form>
+<script>(() => {
+const C = {"salt": "zzEnOwXEfQkeGd0I0IvkoA==", "rounds": 600000, "page": "57dd8fc72f38280c064e2cfd"}, f = document.querySelector('form'), b = f.querySelector('button'), msg = t => f.querySelector('p').textContent = t;
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const open = async raw => {
+  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const get = async n => { const r = await fetch('f/' + n); if (!r.ok) throw new Error('net'); const a = new Uint8Array(await r.arrayBuffer());
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: a.subarray(0, 12), additionalData: new TextEncoder().encode(n) }, key, a.subarray(12)); };
+  const html = new TextDecoder().decode(await get(C.page)); window.__get = get;
+  try { sessionStorage.setItem('k', btoa(String.fromCharCode(...new Uint8Array(raw)))); } catch {}
+  document.open(); document.write(html); document.close(); };
+const fail = e => { b.disabled = false; msg(e.name === 'OperationError' ? '비밀번호가 맞지 않아요.' : '불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'); };
+f.onsubmit = async e => { e.preventDefault(); b.disabled = true; msg('여는 중…');
+  try { const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(f.pw.value.normalize('NFC').trim()), 'PBKDF2', false, ['deriveBits']);
+    await open(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(C.salt), iterations: C.rounds }, base, 256)); } catch (x) { fail(x); } };
+if (!window.crypto?.subtle) { b.disabled = true; msg('이 브라우저에서는 열 수 없어요. 크롬이나 사파리로 열어 주세요.'); return; }
+let k = null; try { k = sessionStorage.getItem('k'); } catch {}
+if (k) open(bytes(k)).catch(() => { try { sessionStorage.removeItem('k'); } catch {} });
+})();</script></body></html>
