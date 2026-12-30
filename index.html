@@ -3,7 +3,7 @@
 <style>*{box-sizing:border-box;margin:0}body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:#fff;color:#16324A;font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}form{width:100%;max-width:320px;display:grid;gap:12px}label{font-weight:600}input,button{font:inherit;height:48px;padding:0 14px;border:1px solid #7C8B99;border-radius:0;width:100%}button{background:#16324A;color:#fff;border-color:#16324A;font-weight:600;cursor:pointer}button:disabled{opacity:.6}input:focus-visible,button:focus-visible{outline:3px solid #7FA9DB;outline-offset:2px}p{min-height:1.5em}</style></head>
 <body><form><label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><button>열기</button><p role="status"></p></form>
 <script>(() => {
-const C = {"salt": "zzEnOwXEfQkeGd0I0IvkoA==", "rounds": 600000, "page": "57dd8fc72f38280c064e2cfd"}, f = document.querySelector('form'), b = f.querySelector('button'), msg = t => f.querySelector('p').textContent = t;
+const C = {"salt": "bUNRyoyrAXIq+GNpUnUD/g==", "rounds": 600000, "page": "4c0666e8b8cd9e15fd9393d6"}, f = document.querySelector('form'), b = f.querySelector('button'), msg = t => f.querySelector('p').textContent = t;
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const open = async raw => {
   const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
